@@ -1,201 +1,121 @@
 .timeline-container {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
+  display: flex; flex-direction: column;
   background: var(--timeline-bg);
-  border-radius: var(--radius);
-  overflow: hidden;
+  border-radius: var(--radius); overflow: hidden;
   border: 1px solid var(--border);
 }
 
 .snapshot-strip {
-  display: flex;
-  height: 64px;
-  background: #0a0a12;
+  display: flex; height: 60px;
+  background: #080600;
   border-bottom: 1px solid var(--border);
-  position: relative;
-  overflow: hidden;
+  position: relative; overflow: hidden;
 }
 
 .snapshot-cell {
-  flex-shrink: 0;
-  position: relative;
-  overflow: hidden;
+  flex-shrink: 0; position: relative; overflow: hidden;
   cursor: pointer;
-  border-right: 1px solid rgba(255,255,255,0.04);
+  border-right: 1px solid rgba(200,146,42,0.06);
   transition: opacity 0.1s;
+  filter: sepia(0.3) contrast(1.1);
 }
 
-.snapshot-cell:hover { opacity: 0.85; }
+.snapshot-cell:hover { opacity: 0.8; filter: sepia(0.1) contrast(1.2); }
 
-.snapshot-cell img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
+.snapshot-cell img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
 .snapshot-placeholder {
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(135deg, #1a1a24, #111118);
-  animation: shimmer 1.5s infinite linear;
-  background-size: 200% 100%;
-}
-
-@keyframes shimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
+  width: 100%; height: 100%;
+  background: var(--bg-card);
 }
 
 .snapshot-time {
-  position: absolute;
-  bottom: 2px;
-  left: 2px;
-  font-size: 8px;
-  color: rgba(255,255,255,0.5);
-  background: rgba(0,0,0,0.6);
-  padding: 1px 3px;
-  border-radius: 2px;
-  pointer-events: none;
-  font-family: monospace;
+  position: absolute; bottom: 2px; left: 2px;
+  font-family: 'Special Elite', cursive;
+  font-size: 8px; color: rgba(200,146,42,0.7);
+  background: rgba(0,0,0,0.7); padding: 1px 3px;
+  border-radius: 1px; pointer-events: none;
 }
 
 .snapshot-empty {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--text-muted);
-  font-size: 11px;
+  width: 100%; display: flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', serif; font-style: italic;
+  color: var(--text-muted); font-size: 12px;
 }
 
-/* Scrub track */
 .scrub-track {
-  height: 36px;
-  position: relative;
-  cursor: pointer;
-  user-select: none;
-  display: flex;
-  align-items: center;
+  height: 34px; position: relative; cursor: pointer;
+  user-select: none; display: flex; align-items: center;
   background: var(--timeline-bg);
 }
 
 .scrub-track.dragging { cursor: grabbing; }
 
 .track-bg {
-  position: absolute;
-  inset: 14px 0;
-  background: rgba(255,255,255,0.06);
-  border-radius: 2px;
-  z-index: 0;
+  position: absolute; inset: 14px 0;
+  background: rgba(200,146,42,0.1);
+  border-radius: 2px; z-index: 0;
 }
 
 .track-fill {
-  position: absolute;
-  left: 0;
-  top: 14px;
-  bottom: 14px;
-  background: var(--accent);
-  border-radius: 2px;
-  z-index: 1;
-  pointer-events: none;
-  opacity: 0.6;
+  position: absolute; left: 0; top: 14px; bottom: 14px;
+  background: var(--gold); border-radius: 2px;
+  z-index: 1; pointer-events: none; opacity: 0.5;
 }
 
 .range-selected {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  background: var(--selected-range);
-  z-index: 2;
+  position: absolute; top: 0; bottom: 0;
+  background: var(--selected-range); z-index: 2;
   pointer-events: none;
-  border-top: 2px solid var(--gold);
-  border-bottom: 2px solid var(--gold);
+  border-top: 1px solid rgba(200,146,42,0.5);
+  border-bottom: 1px solid rgba(200,146,42,0.5);
 }
 
 .range-dim {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  background: rgba(0,0,0,0.45);
-  z-index: 2;
-  pointer-events: none;
+  position: absolute; top: 0; bottom: 0;
+  background: rgba(0,0,0,0.55); z-index: 2; pointer-events: none;
 }
 .range-dim-left { left: 0; }
-.range-dim-right { }
 
-/* Current bar - yellow vertical line */
 .current-bar {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 2px;
-  background: var(--gold);
-  z-index: 10;
-  pointer-events: none;
+  position: absolute; top: 0; bottom: 0; width: 2px;
+  background: var(--gold); z-index: 10; pointer-events: none;
   transform: translateX(-1px);
   box-shadow: 0 0 8px var(--gold), 0 0 2px var(--gold);
 }
 
 .current-bar-head {
-  position: absolute;
-  top: -4px;
-  left: 50%;
+  position: absolute; top: -4px; left: 50%;
   transform: translateX(-50%);
-  width: 10px;
-  height: 10px;
-  background: var(--gold);
-  border-radius: 50%;
+  width: 10px; height: 10px;
+  background: var(--gold); border-radius: 50%;
   box-shadow: 0 0 8px var(--gold);
 }
 
-/* In/Out markers */
 .in-marker, .out-marker {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 2px;
-  z-index: 9;
-  pointer-events: none;
+  position: absolute; top: 0; bottom: 0; width: 2px;
+  z-index: 9; pointer-events: none;
 }
 
-.in-marker { background: var(--in-point-color); box-shadow: 0 0 6px var(--in-point-color); }
-.out-marker { background: var(--out-point-color); box-shadow: 0 0 6px var(--out-point-color); transform: translateX(-2px); }
+.in-marker { background: var(--gold); box-shadow: 0 0 5px var(--gold); }
+.out-marker { background: var(--blood); box-shadow: 0 0 5px var(--blood); transform: translateX(-2px); }
 
 .marker-label {
-  position: absolute;
-  top: 2px;
-  font-size: 8px;
-  font-weight: 700;
-  padding: 1px 3px;
-  border-radius: 2px;
-  font-family: 'Syne', sans-serif;
+  position: absolute; top: 2px;
+  font-family: 'Special Elite', cursive;
+  font-size: 8px; padding: 1px 3px; border-radius: 1px;
 }
 
-.in-label {
-  left: 3px;
-  background: var(--in-point-color);
-  color: #000;
-}
+.in-label { left: 3px; background: var(--gold); color: #000; }
+.out-label { right: 3px; background: var(--blood); color: var(--cream); }
 
-.out-label {
-  right: 3px;
-  background: var(--out-point-color);
-  color: #fff;
-}
-
-/* Labels */
 .timeline-labels {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+  display: flex; justify-content: space-between; align-items: center;
   padding: 3px 8px;
-  background: rgba(0,0,0,0.3);
-  font-size: 9px;
-  font-family: monospace;
+  background: rgba(0,0,0,0.4);
+  font-family: 'Special Elite', cursive; font-size: 9px;
   color: var(--text-muted);
 }
 
-.tl-in { color: var(--in-point-color); }
-.tl-out { color: var(--out-point-color); }
+.tl-in { color: var(--gold); }
+.tl-out { color: #a04040; }
