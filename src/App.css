@@ -1,0 +1,34 @@
+.app-layout {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--bg-primary);
+}
+
+.app-body {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+  min-height: 0;
+  padding: 8px;
+  gap: 8px;
+}
+
+.panel-gallery {
+  width: 200px;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.panel-editor {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.panel-preview {
+  width: 280px;
+  flex-shrink: 0;
+  overflow: hidden;
+}
